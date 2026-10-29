@@ -17,7 +17,8 @@ with open(input, encoding='utf-8-sig') as csvfile:
 
             omschrijving = row['Omschrijving']
             referentie = row['Transactiereferentie']
-            bedrag = row['Bedrag']
+            # Exact imports "+2.702,14" as 0,00: drop the thousands separator
+            bedrag = row['Bedrag'].replace('.', '')
             datum = row['Datum']
 
             csvline = [referentie, bedrag, omschrijving, datum, 1294]
